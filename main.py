@@ -6,6 +6,7 @@ import threading
 # TODO: have copying from the text box and pasting to the entry
 # TODO: make sure that the send function has comments where the stuff actually happens, not just the steps
 
+
 light = "☀"
 dark = "🌙"
 
@@ -46,7 +47,14 @@ def stream(system, bubble):
     except anthropic.APIError as e:
         messages.pop()  # remove the user request that did not receive a response
         error = f"Error: {e}"
-        app.after(0, lambda: bubble.configure(text=error))
+        app.after(
+            0,
+            lambda: bubble.configure(
+                text=error,
+                fg_color="red",
+                text_color="white",
+            ),
+        )
         app.after(0, finish)
         return
 
@@ -179,7 +187,7 @@ def bubble_mocks():
     app.after(1000, scroll_down)  # scroll down after 1 second
 
 app = ctk.CTk()
-app.title("Chatbot V4")
+app.title("Claude Chatbot")
 app.geometry("650x800")
 app.resizable(False, False)
 
