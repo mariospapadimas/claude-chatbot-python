@@ -207,7 +207,7 @@ personas_segmented = ctk.CTkSegmentedButton(app, values=list(personas))
 personas_segmented.pack(pady=10)
 personas_segmented.set("Friendly")  # set default persona
 
-chat_frame = ctk.CTkScrollableFrame(app, fg_color="#FFFFFF", corner_radius=12,
+chat_frame = ctk.CTkScrollableFrame(app, corner_radius=12, fg_color=("#FFFFFF", "#2B2B2B"),
                                     border_width=3, border_color="#226210", width=620, height=500)
 chat_frame.pack(padx=10, pady=5, fill="both", expand=True)
 
