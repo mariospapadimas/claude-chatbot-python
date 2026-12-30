@@ -8,9 +8,35 @@ A small desktop chatbot built with Python, CustomTkinter, and the Anthropic API.
 - Switch between light and dark themes.
 - Send a message with the button or Enter; clear the conversation with Clear.
 
-Contributions and friendly, focused commits are welcome.
+## Screenshots
 
-## Run locally
+## Available Personas
+
+| Persona | Description |
+|---|---|
+| Friendly | Friendly and concise assistant |
+| Joker | Sarcastic humor and irony |
+| Pirate | Humorous pirate personality |
+| Businessman | Serious, business-oriented responses |
+| Philosopher | Philosophical discussions |
+| Comedian | Exaggerated humor and emojis |
+| Conspiracy Theorist | Conspiracy-themed responses |
+
+## Technologies
+
+- Python 3
+- CustomTkinter – Desktop GUI
+- Anthropic Python SDK – API communication
+- Threading – Non-blocking response streaming
+
+## Known Limitations
+
+- Only one request can be processed at a time.
+- Conversation history is stored in memory and is lost when the application closes.
+- No persistent conversation storage.
+- No message editing or regeneration.
+
+## Run Locally
 
 You need Python 3 and an [Anthropic API key](https://console.anthropic.com/settings/keys).
 
@@ -35,3 +61,7 @@ You need Python 3 and an [Anthropic API key](https://console.anthropic.com/setti
    ```
 
 The model is configured in `main.py`. The API key is read from the environment; do not put it in the source code.
+
+## Contributing
+
+Contributions and friendly, focused commits are welcome.
