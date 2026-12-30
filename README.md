@@ -10,6 +10,8 @@ A small desktop chatbot built with Python, CustomTkinter, and the Anthropic API.
 
 ## Screenshots
 
+![Claude Chatbot screenshot](assets/screenshot.png)
+
 ## Available Personas
 
 | Persona | Description |
