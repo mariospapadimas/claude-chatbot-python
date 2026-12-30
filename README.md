@@ -8,7 +8,7 @@ A small desktop chatbot built with Python, CustomTkinter, and the Anthropic API.
 - Switch between light and dark themes.
 - Send a message with the button or Enter; clear the conversation with Clear.
 
-## Screenshots
+## Screenshot
 
 ![Claude Chatbot screenshot](assets/screenshot.png)
 
