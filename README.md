@@ -1,2 +1,2 @@
-# claude-chatbot-python
+# Claude Chatbot Python
 
