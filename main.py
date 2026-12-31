@@ -2,7 +2,6 @@ import customtkinter as ctk
 import anthropic
 import threading
 
-# TODO: handle the case when the user clicks a segmented or button and the entry permanently loses focus
 # TODO: have copying from the text box and pasting to the entry
 
 
@@ -73,6 +72,7 @@ def send():
 
     # ignore accidental empty sends, e.g. pressing Enter on a blank entry
     if prompt == "":
+        restore_prompt_focus()
         return
     else:
         # keep the user's message in the running conversation history, so
@@ -104,6 +104,7 @@ def send():
             args=(system, bubble),
             daemon=True
         ).start()
+        restore_prompt_focus()
 
 def add_bubble(text, role):
     if role == "user":
@@ -145,6 +146,7 @@ def clear():
     messages.clear()
     for widget in chat_frame.winfo_children():
         widget.destroy()
+    restore_prompt_focus()
 
 # not used anymore, but keeping it here for archival purposes, in case I want to use it again in the future
 # def add(text, tag=None):
@@ -158,7 +160,7 @@ def clear():
 def finish():
     send_button.configure(state="normal")
     clear_prompt_button.configure(state="normal")
-    prompt_entry.focus_set()
+    restore_prompt_focus()
 
 
 def change_theme(value):
@@ -173,6 +175,14 @@ def change_theme(value):
         print(f"Unexpected value: {value}")
         # crash program
         raise ValueError("Unexpected theme value")
+
+    restore_prompt_focus()
+
+def change_persona(value):
+    restore_prompt_focus()
+
+def restore_prompt_focus():
+    app.after_idle(prompt_entry.focus_set)
 
 def bubble_mocks():
     for i in range(10):
@@ -197,7 +207,7 @@ theme_segmented = ctk.CTkSegmentedButton(
 theme_segmented.place(x=590, y=10)
 theme_segmented.set(light)
 
-personas_segmented = ctk.CTkSegmentedButton(app, values=list(personas))
+personas_segmented = ctk.CTkSegmentedButton(app, values=list(personas), command=change_persona)
 personas_segmented.pack(pady=10)
 personas_segmented.set("Friendly")  # set default persona
 
@@ -217,7 +227,7 @@ input_frame = ctk.CTkFrame(app)
 
 prompt_entry = ctk.CTkEntry(input_frame, width=460, height=40, corner_radius=10, font=("Inter", 14))
 prompt_entry.pack(side="left", pady=10, padx=10)
-app.after(300, prompt_entry.focus_set)
+app.after(300, prompt_entry.focus_set) # do not change this unless you are sure it works after the change, restore_prompt_focus() can't be used here
 
 send_button = ctk.CTkButton(input_frame, text="Send", width=80, height=40, corner_radius=10, font=("Inter", 14), command=send)
 send_button.pack(side="left", pady=10)
@@ -231,5 +241,6 @@ app.bind("<Return>", lambda event: send_button.invoke())
 clear_prompt_button = ctk.CTkButton(input_frame, text="Clear 🧹", width=70, height=40, corner_radius=10, fg_color="gray40",
                                     hover_color="gray30", font=("Inter", 14), command=clear)
 clear_prompt_button.pack(side="right", pady=10, padx=10)
+
 
 app.mainloop()
