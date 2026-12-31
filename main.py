@@ -4,7 +4,6 @@ import threading
 
 # TODO: handle the case when the user clicks a segmented or button and the entry permanently loses focus
 # TODO: have copying from the text box and pasting to the entry
-# TODO: make sure that the send function has comments where the stuff actually happens, not just the steps
 
 
 light = "☀"
@@ -67,26 +66,17 @@ def stream(system, bubble):
 
 
 def send():
-    # do not autocomplete this function, I want to think about it on my own
-    # 1. get the prompt from the entry
-    # 2. clear the entry
-    # 3. check if the prompt is empty, if so, return
-    # 4. append the user message to the messages list
-    # 5. create user bubble
-    # 6. create bot bubble with "..." text
-    # 7. disable the send button and clear prompt button
-    # 8. start a new thread to stream the response using system and buble args
-
-    # get the prompt from the entry
+    # read whatever the user typed, then clear the box right away so they
+    # can start typing their next message while this one is still sending
     prompt = prompt_entry.get()
-    # clear the entry
-    prompt_entry.delete(0, ctk.END)  # clear the entry after getting the prompt
+    prompt_entry.delete(0, ctk.END)
 
-    # check if prompt is empty and if yes return
+    # ignore accidental empty sends, e.g. pressing Enter on a blank entry
     if prompt == "":
         return
     else:
-        # append the user message to the messages list
+        # keep the user's message in the running conversation history, so
+        # it is sent to the model as context on this and future turns
         messages.append(
             {
                 "role": "user",
@@ -94,17 +84,21 @@ def send():
             }
         )
 
-        # Create both user and bot bubbles
+        # show the user's message immediately, and add a placeholder bubble
+        # for the bot that will be filled in as the streamed reply arrives
         add_bubble(prompt, "user")
         bubble = add_bubble("...", "bot")
 
-        # disable send button and clear prompt button
+        # lock the buttons while a request is in flight, so the user can't
+        # send another message or clear the chat mid-stream
         send_button.configure(state="disabled")
         clear_prompt_button.configure(state="disabled")
 
-        # Start a new thread to stream the response
+        # look up the system prompt for whichever persona is selected
         system = personas[personas_segmented.get()]
 
+        # run the API call on a background thread so the streamed reply can
+        # come in without freezing the chat window
         threading.Thread(
             target=stream,
             args=(system, bubble),
