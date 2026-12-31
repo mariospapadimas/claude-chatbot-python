@@ -14,7 +14,7 @@ ctk.set_default_color_theme("green")
 
 client = anthropic.Anthropic()  # env var
 
-MODEL = "claude-sonnet-5-5"
+MODEL = "claude-sonnet-5-6"
 
 personas = {
     "Friendly": "Είσαι ένας φιλικός βοηθός. Απαντάς στα ελληνικά, σύντομα.",
