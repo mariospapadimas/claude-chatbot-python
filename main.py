@@ -13,7 +13,7 @@ def configure_theme():
     # Widgets take their (light, dark) colors at creation, including new chat labels.
     ctk.set_default_color_theme("blue")
     dark_theme = ctk.ThemeManager.theme
-    ctk.set_default_color_theme("dark-blue")
+    ctk.set_default_color_theme("green")
     for widget, options in ctk.ThemeManager.theme.items():
         for name, colors in options.items():
             blue = dark_theme.get(widget, {}).get(name)
