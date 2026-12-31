@@ -8,8 +8,22 @@ import threading
 light = "☀"
 dark = "🌙"
 
+
+def configure_theme():
+    # Widgets take their (light, dark) colors at creation, including new chat labels.
+    ctk.set_default_color_theme("blue")
+    dark_theme = ctk.ThemeManager.theme
+    ctk.set_default_color_theme("dark-blue")
+    for widget, options in ctk.ThemeManager.theme.items():
+        for name, colors in options.items():
+            blue = dark_theme.get(widget, {}).get(name)
+            if (name.endswith("color") and isinstance(colors, list) and isinstance(blue, list)
+                    and len(colors) == len(blue) == 2):
+                options[name] = (colors[0], blue[1])
+
+
 ctk.set_appearance_mode("light")
-ctk.set_default_color_theme("green")
+configure_theme()
 
 client = anthropic.Anthropic()  # env var
 
@@ -166,10 +180,8 @@ def finish():
 def change_theme(value):
     if value == dark:
         ctk.set_appearance_mode("dark")
-        ctk.set_default_color_theme("blue")
     elif value == light:
         ctk.set_appearance_mode("light")
-        ctk.set_default_color_theme("dark-blue")
     else:
         # Handle unexpected values, like how can they even exist
         print(f"Unexpected value: {value}")
